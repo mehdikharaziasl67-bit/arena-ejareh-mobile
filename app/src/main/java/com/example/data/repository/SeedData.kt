@@ -30,7 +30,6 @@ object SeedData {
         city = "تهران",
         avatarInitials = "نا",
         verified = true,
-        isAdmin = true, // Enables quick inspection of the ported Admin Console
         kycStatus = KycStatus.VERIFIED,
         renterRating = 4.9,
         renterReviewCount = 4,

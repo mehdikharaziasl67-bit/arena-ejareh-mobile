@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import com.example.data.model.Listing
 import com.example.data.model.ListingDraft
 import com.example.data.model.ListingStatus
-import com.example.data.model.MonetizationSettings
 import com.example.data.model.RequestStatus
 import com.example.data.model.SearchFilters
 import com.example.data.model.UserRole
@@ -172,16 +171,6 @@ class EjarehViewModel(
         }.onFailure {
             showToast(it.message ?: "ثبت گزارش ناموفق بود")
         }
-    }
-
-    fun resolveReport(id: String) {
-        repository.resolveReport(id)
-        showToast("گزارش بررسی و بسته شد")
-    }
-
-    fun updateMonetizationSettings(settings: MonetizationSettings) {
-        repository.updateMonetizationSettings(settings)
-        showToast("تعرفه‌ها ذخیره شد")
     }
 
     fun signIn(name: String, phone: String) {

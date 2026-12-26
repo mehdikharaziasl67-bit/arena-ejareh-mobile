@@ -13,5 +13,4 @@ sealed interface EjarehRoute {
     @Serializable data class Guides(val slug: String? = null) : EjarehRoute
     @Serializable data object Safety : EjarehRoute
     @Serializable data class Legal(val section: String) : EjarehRoute // terms | privacy | contact
-    @Serializable data object Admin : EjarehRoute
 }

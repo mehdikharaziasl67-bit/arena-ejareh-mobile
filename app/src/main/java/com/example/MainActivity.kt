@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -32,7 +34,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -51,7 +56,6 @@ import com.example.data.model.ListingStatus
 import com.example.data.model.UserRole
 import com.example.data.util.toPersianDigits
 import com.example.ui.navigation.EjarehRoute
-import com.example.ui.screens.AdminConsoleScreen
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.GuidesScreen
 import com.example.ui.screens.HomeScreen
@@ -60,6 +64,7 @@ import com.example.ui.screens.ListingDetailScreen
 import com.example.ui.screens.ListingWizardScreen
 import com.example.ui.screens.MessagesScreen
 import com.example.ui.screens.SearchScreen
+import com.example.ui.screens.SplashScreen
 import com.example.ui.screens.TrustSafetyScreen
 import com.example.ui.theme.EjarehTheme
 import com.example.ui.viewmodel.EjarehViewModel
@@ -73,7 +78,18 @@ class MainActivity : ComponentActivity() {
             val darkMode by vm.darkMode.collectAsStateWithLifecycle()
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 EjarehTheme(darkTheme = darkMode) {
-                    EjarehApp(vm = vm)
+                    var showSplash by rememberSaveable { mutableStateOf(true) }
+                    Crossfade(
+                        targetState = showSplash,
+                        animationSpec = tween(durationMillis = 320),
+                        label = "app_splash_crossfade"
+                    ) { isSplashVisible ->
+                        if (isSplashVisible) {
+                            SplashScreen(onEnterApp = { showSplash = false })
+                        } else {
+                            EjarehApp(vm = vm)
+                        }
+                    }
                 }
             }
         }
@@ -198,7 +214,6 @@ private fun EjarehApp(vm: EjarehViewModel) {
                         siteSettings = siteSettings,
                         role = authUser?.role ?: UserRole.RENTER,
                         darkMode = darkMode,
-                        isAdmin = authUser?.isAdmin == true,
                         onToggleDarkMode = vm::toggleDarkMode,
                         onToggleRole = vm::toggleRole,
                         onToggleFavorite = vm::toggleFavorite,
@@ -212,8 +227,7 @@ private fun EjarehApp(vm: EjarehViewModel) {
                         onOpenWizard = { navController.navigate(EjarehRoute.Wizard) },
                         onOpenGuides = { navController.navigate(EjarehRoute.Guides()) },
                         onOpenSafety = { navController.navigate(EjarehRoute.Safety) },
-                        onOpenLegal = { sec -> navController.navigate(EjarehRoute.Legal(sec)) },
-                        onOpenAdmin = { navController.navigate(EjarehRoute.Admin) }
+                        onOpenLegal = { sec -> navController.navigate(EjarehRoute.Legal(sec)) }
                     )
                 }
 
@@ -306,7 +320,6 @@ private fun EjarehApp(vm: EjarehViewModel) {
                         onToggleFavorite = vm::toggleFavorite,
                         onSelectListing = { id -> navController.navigate(EjarehRoute.ListingDetail(id)) },
                         onOpenWizard = { navController.navigate(EjarehRoute.Wizard) },
-                        onOpenAdmin = { navController.navigate(EjarehRoute.Admin) },
                         onOpenSafety = { navController.navigate(EjarehRoute.Safety) },
                         onPromoteListing = vm::promoteListing,
                         onUpdateListingStatus = { id, status -> vm.updateListingStatus(id, status) },
@@ -353,19 +366,6 @@ private fun EjarehApp(vm: EjarehViewModel) {
                         rules = rules,
                         settings = siteSettings,
                         onBack = { navController.popBackStack() }
-                    )
-                }
-
-                composable<EjarehRoute.Admin> {
-                    AdminConsoleScreen(
-                        listings = listings,
-                        reports = reports,
-                        monetization = monetization,
-                        onBack = { navController.popBackStack() },
-                        onApproveListing = { id -> vm.updateListingStatus(id, ListingStatus.ACTIVE) },
-                        onRejectListing = { id -> vm.updateListingStatus(id, ListingStatus.REJECTED, "رد توسط مدیر") },
-                        onResolveReport = vm::resolveReport,
-                        onSaveSettings = vm::updateMonetizationSettings
                     )
                 }
             }

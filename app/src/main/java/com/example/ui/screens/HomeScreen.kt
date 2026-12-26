@@ -25,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.AddCircleOutline
-import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.AssignmentTurnedIn
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
@@ -89,7 +88,6 @@ fun HomeScreen(
     siteSettings: SiteSettings,
     role: UserRole,
     darkMode: Boolean,
-    isAdmin: Boolean,
     onToggleDarkMode: () -> Unit,
     onToggleRole: (UserRole) -> Unit,
     onToggleFavorite: (String) -> Unit,
@@ -99,7 +97,6 @@ fun HomeScreen(
     onOpenGuides: () -> Unit,
     onOpenSafety: () -> Unit,
     onOpenLegal: (String) -> Unit,
-    onOpenAdmin: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -184,18 +181,6 @@ fun HomeScreen(
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (isAdmin) {
-                        IconButton(
-                            onClick = onOpenAdmin,
-                            modifier = Modifier.testTag("home_admin_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.AdminPanelSettings,
-                                contentDescription = "پنل مدیریت",
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
                     IconButton(
                         onClick = onToggleDarkMode,
                         modifier = Modifier.testTag("home_theme_toggle")

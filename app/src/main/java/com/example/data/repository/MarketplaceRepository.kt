@@ -453,7 +453,6 @@ class MarketplaceRepository {
             city = "تهران",
             avatarInitials = initials,
             verified = true,
-            isAdmin = true,
             kycStatus = KycStatus.VERIFIED,
             renterRating = 4.9,
             renterReviewCount = 4,
@@ -482,14 +481,6 @@ class MarketplaceRepository {
         )
         _reports.update { listOf(report) + it }
         return Result.success(report)
-    }
-
-    fun resolveReport(reportId: String) {
-        _reports.update { list -> list.map { if (it.id == reportId) it.copy(status = "رسیدگی شد") else it } }
-    }
-
-    fun updateMonetizationSettings(settings: MonetizationSettings) {
-        _monetizationSettings.value = settings
     }
 
     fun validateCoupon(codeRaw: String, orderAmount: Long): DiscountCodeItem? {

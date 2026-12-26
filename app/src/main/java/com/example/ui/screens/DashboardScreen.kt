@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddPhotoAlternate
-import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Delete
@@ -98,7 +97,6 @@ fun DashboardScreen(
     onToggleFavorite: (String) -> Unit,
     onSelectListing: (String) -> Unit,
     onOpenWizard: () -> Unit,
-    onOpenAdmin: () -> Unit,
     onOpenSafety: () -> Unit,
     onPromoteListing: (String, String) -> Unit,
     onUpdateListingStatus: (String, ListingStatus) -> Unit,
@@ -189,11 +187,6 @@ fun DashboardScreen(
                     if (user.verified) Icon(Icons.Filled.Verified, "تأیید شده", tint = SuccessEmerald, modifier = Modifier.size(16.dp))
                 }
                 Text("${user.city} • ${user.kycStatus.labelFa}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (user.isAdmin) {
-                IconButton(onClick = onOpenAdmin, modifier = Modifier.testTag("dashboard_admin_btn")) {
-                    Icon(Icons.Filled.AdminPanelSettings, "پنل مدیریت", tint = MaterialTheme.colorScheme.primary)
-                }
             }
         }
 

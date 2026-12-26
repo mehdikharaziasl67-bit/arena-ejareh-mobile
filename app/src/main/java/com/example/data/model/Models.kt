@@ -323,7 +323,6 @@ data class AuthUser(
     val city: String,
     val avatarInitials: String,
     val verified: Boolean,
-    val isAdmin: Boolean,
     val kycStatus: KycStatus,
     val renterRating: Double,
     val renterReviewCount: Int,

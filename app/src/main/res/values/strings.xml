@@ -25,4 +25,10 @@
     <string name="action_start_chat">گفتگو با مالک</string>
     <string name="action_submit_request">ثبت درخواست اجاره</string>
     <string name="zero_commission_badge">کارمزد ۰٪ از اجاره‌گیرنده</string>
+    <string name="splash_checking_internet">در حال بررسی اتصال اینترنت…</string>
+    <string name="splash_connected">اتصال اینترنت برقرار است</string>
+    <string name="splash_no_internet_title">اتصال اینترنت برقرار نیست</string>
+    <string name="splash_no_internet_desc">لطفاً اتصال وای‌فای یا داده همراه خود را بررسی کرده و دوباره تلاش کنید.</string>
+    <string name="splash_retry">تلاش مجدد</string>
+    <string name="splash_continue_offline">ادامه با داده‌های آفلاین</string>
 </resources>
