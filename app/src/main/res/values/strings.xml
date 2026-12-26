@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">اجاره</string>
+    <string name="app_tagline">بازار هوشمند اجاره کالا، تجهیزات و املاک</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_search">جستجو</string>
+    <string name="nav_wizard">ثبت آگهی</string>
+    <string name="nav_messages">گفتگوها</string>
+    <string name="nav_dashboard">حساب</string>
+    <string name="search_placeholder">دنبال چه چیزی هستید؟ دوربین، ابزار، خودرو…</string>
+    <string name="hero_cta_discover">کشف کالاها</string>
+    <string name="hero_cta_list_item">ثبت کالای من</string>
+    <string name="role_renter">اجاره‌کننده</string>
+    <string name="role_owner">صاحب کالا</string>
+    <string name="all_cities">همه شهرها</string>
+    <string name="all_categories">همه دسته‌ها</string>
+    <string name="action_back">بازگشت</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_confirm">تأیید</string>
+    <string name="action_close">بستن</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_report">گزارش تخلف</string>
+    <string name="action_favorite">علاقه‌مندی</string>
+    <string name="action_start_chat">گفتگو با مالک</string>
+    <string name="action_submit_request">ثبت درخواست اجاره</string>
+    <string name="zero_commission_badge">کارمزد ۰٪ از اجاره‌گیرنده</string>
+</resources>
